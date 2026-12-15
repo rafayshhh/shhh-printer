@@ -9,17 +9,21 @@
 <br>
 
 **An automated schematic block-placement companion mod for [Shhh Builder](https://github.com/rafayshhh/shhh-builder).**  
-*Aim-assisted Point & Place crosshair targeting • Built-in speed presets • Fair-play defaults • Zero aura cheating*
+Minecraft 26.3 · Fabric Loader 0.20.1+ · Fabric API · Java 25+ · Shhh Builder 1.0.0+
 
 </div>
 
 ---
 
-## Overview
+## Try Point & Place
 
-**Shhh Printer** is a client-side automated building companion designed specifically for **[Shhh Builder](https://github.com/rafayshhh/shhh-builder)** on Minecraft 26.3 (Fabric).
+Start in a single-player test world. Check the rules before using automated placement on any multiplayer server.
 
-Unlike conventional schematic printers that deploy full 360-degree aura placement around the player, Shhh Printer defaults to an intuitive **Point & Place** targeting system: it places only the specific ghost block your crosshair is aimed at. Point your crosshair at an unplaced schematic block within reach, and Shhh Printer handles the placement, orientation, and hotbar selection with legitimate human-like timing. Look away, and placement immediately stops.
+1. Install both mods and load a schematic in Shhh Builder. Confirm that the ghost blocks appear in the intended position.
+2. Put the required material in your hotbar. Press **O** to review the placement settings.
+3. Aim at a supported ghost block within reach and press **P** to enable the printer. Move the crosshair away to pause targeting, then press **P** again to disable it.
+
+If nothing places, check the active schematic, material, reach and adjacent support before changing speed. The [Fabric manifest](src/main/resources/fabric.mod.json) lists the required versions.
 
 ---
 
@@ -111,21 +115,19 @@ Always verify the rules of your multiplayer server before enabling automated pla
 
 ---
 
-## Documentation
+## Build from source
 
-Full architectural documentation, audit reports, and developer guides are available in the [Documentation](Documentation/) directory:
-- [System Architecture](Documentation/ARCHITECTURE.md)
-- [Audit Report](Documentation/AUDIT.md)
-- [Testing Guide](Documentation/TESTING.md)
-- [Changelog](Documentation/CHANGELOG.md)
-- [UI Style Guide](Documentation/UI_STYLE.md)
-- [Modrinth Metadata](Documentation/MODRINTH_METADATA.md)
-- [CurseForge Metadata](Documentation/CURSEFORGE_METADATA.md)
-- [Socials & Branding](Documentation/SOCIALS_AND_BRANDING.md)
+Use JDK 25 from the directory containing [build.gradle](build.gradle). Gradle looks for the Shhh Builder dependency in [libs](libs) first. Keep a single compatible Builder JAR there.
+
+```powershell
+.\gradlew.bat build
+```
+
+On Linux or macOS, run `./gradlew build`. The compiled mod appears in `build/libs/`. See the [changelog](Documentation/CHANGELOG.md) for version history and the [contribution guide](CONTRIBUTING.md) for development notes.
 
 ---
 
 ## License & Source
 
-Licensed under the [MIT License](LICENSE).  
+Licensed under the MIT License.
 Source code, releases, and issue tracking are hosted on [GitHub](https://github.com/rafayshhh/shhh-printer).
