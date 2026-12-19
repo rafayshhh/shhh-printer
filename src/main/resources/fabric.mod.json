@@ -2,13 +2,13 @@
 	"schemaVersion": 1,
 	"id": "shhh-printer",
 	"version": "${version}",
-	"name": "Shhh Printer",
-	"description": "An automated schematic block placement companion mod for Shhh Builder.",
+	"name": "Shhh Printer – Schematic Placement",
+	"description": "Aim at a ghost block in Shhh Builder to select and place the matching block from your hotbar.",
 	"authors": [
 		"RafayShhh"
 	],
 	"contact": {
-		"homepage": "https://github.com/RafayShhh/shhh-printer",
+		"homepage": "https://www.curseforge.com/minecraft/mc-mods/shhh-printer",
 		"sources": "https://github.com/RafayShhh/shhh-printer",
 		"issues": "https://github.com/RafayShhh/shhh-printer/issues"
 	},
