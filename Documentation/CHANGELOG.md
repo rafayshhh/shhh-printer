@@ -1,5 +1,9 @@
 # Changelog
 
+## Clarification · 2026-12-19
+
+The Public Server preset uses one block per placement tick, a four-tick delay and strict support with inventory swapping off. It cannot guarantee server acceptance. Use automated placement only with permission.
+
 All notable changes to the "Shhh Printer" project will be documented in this file.
 
 ## [1.0.0] - Official Release - Automated Companion for Shhh Builder

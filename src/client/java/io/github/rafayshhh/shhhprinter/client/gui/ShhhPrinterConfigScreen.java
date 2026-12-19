@@ -86,7 +86,7 @@ public class ShhhPrinterConfigScreen extends Screen {
 				config.applyPreset("public");
 				refreshButtonLabels();
 				if (this.minecraft != null && this.minecraft.player != null) {
-					this.minecraft.player.sendOverlayMessage(Component.literal("Applied Public Server Preset (Anti-Cheat Safe, 5 blk/s)"));
+					this.minecraft.player.sendOverlayMessage(Component.literal("Public Server preset applied"));
 				}
 			}
 		);
@@ -207,7 +207,7 @@ public class ShhhPrinterConfigScreen extends Screen {
 		int bottomY = startY + 172;
 		resetButton = new UiStyle.StyledButton(
 			leftX, bottomY, btnW, btnH,
-			Component.literal("Reset to Safe Defaults"),
+			Component.literal("Reset to Defaults"),
 			btn -> {
 				config.applyPreset("survival");
 				config.setEnabled(false);
@@ -232,7 +232,7 @@ public class ShhhPrinterConfigScreen extends Screen {
 		int blocks = config.getBlocksPerTick();
 
 		if (delay >= 4) {
-			// Safe (5 blk/s) -> Normal (10 blk/s)
+			// Slow -> Normal
 			config.setBlocksPerTick(1);
 			config.setPlacementDelayTicks(2);
 		} else if (delay == 2) {
@@ -244,7 +244,7 @@ public class ShhhPrinterConfigScreen extends Screen {
 			config.setBlocksPerTick(3);
 			config.setPlacementDelayTicks(0);
 		} else {
-			// Instant -> Safe (5 blk/s)
+			// Instant -> Slow (4 ticks)
 			config.setBlocksPerTick(1);
 			config.setPlacementDelayTicks(4);
 		}
@@ -281,11 +281,11 @@ public class ShhhPrinterConfigScreen extends Screen {
 		if (delay == 0 && blocks >= 3) {
 			return Component.literal("Speed: Instant (Creative)");
 		} else if (delay == 0) {
-			return Component.literal("Speed: Fast (20 blk/s)");
+			return Component.literal("Speed: Fast (no delay)");
 		} else if (delay <= 2) {
-			return Component.literal("Speed: Normal (10 blk/s)");
+			return Component.literal("Speed: Normal (" + delay + " ticks)");
 		} else {
-			return Component.literal("Speed: Safe (5 blk/s)");
+			return Component.literal("Speed: Slow (" + delay + " ticks)");
 		}
 	}
 

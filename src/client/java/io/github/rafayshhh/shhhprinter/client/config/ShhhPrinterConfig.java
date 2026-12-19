@@ -52,12 +52,12 @@ public class ShhhPrinterConfig {
 	private static final ShhhPrinterConfig INSTANCE = new ShhhPrinterConfig();
 
 	private boolean enabled = false;
-	private TargetMode targetMode = TargetMode.CROSSHAIR; // Crosshair Point & Place is fair play default
+	private TargetMode targetMode = TargetMode.CROSSHAIR; // Crosshair Point & Place is the default
 	private HudPosition hudPosition = HudPosition.TOP_RIGHT; // Default to Top-Right to prevent overlap with Shhh Builder (Top-Left)
 	private int blocksPerTick = 1; // 1 to 5
-	private int placementDelayTicks = 2; // 0 to 10 (2 ticks = 10 blocks/sec legit cadence)
+	private int placementDelayTicks = 2; // 0 to 10 ticks between placements
 	private double reachDistance = 4.5; // 2.0 to 6.0
-	private boolean strictAdjacent = true; // Safe vanilla-compliant support block requirement
+	private boolean strictAdjacent = true; // Require an adjacent support block
 	private boolean airPlacement = false; // Air placement disabled by default
 	private boolean autoSwitchHotbar = true; // Automatically selects required item in hotbar
 	private boolean inventorySwap = true; // Swaps from inventory to hotbar if not in hotbar

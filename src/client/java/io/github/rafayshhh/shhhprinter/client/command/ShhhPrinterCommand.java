@@ -178,7 +178,7 @@ public class ShhhPrinterCommand {
 			config.setAirPlacement(false);
 			config.setStrictAdjacent(true);
 			config.save();
-			source.sendFeedback(Component.literal("Shhh Printer: Mode set to Strict Adjacent (Safe for all vanilla and anti-cheat servers).")
+			source.sendFeedback(Component.literal("Shhh Printer: Mode set to Strict Adjacent (requires a support block).")
 				.withStyle(ChatFormatting.GREEN));
 		} else {
 			source.sendError(Component.literal("Invalid mode. Use '/shhhprinter mode strict' or '/shhhprinter mode air'.")
@@ -205,7 +205,7 @@ public class ShhhPrinterCommand {
 		if (lower.equals("crosshair") || lower.equals("point")) {
 			config.setTargetMode(ShhhPrinterConfig.TargetMode.CROSSHAIR);
 			config.save();
-			source.sendFeedback(Component.literal("Shhh Printer: Target mode set to Point & Place (Crosshair only, fair play safe).")
+			source.sendFeedback(Component.literal("Shhh Printer: Target mode set to Point & Place (crosshair only).")
 				.withStyle(ChatFormatting.GREEN));
 		} else if (lower.equals("all") || lower.equals("area")) {
 			config.setTargetMode(ShhhPrinterConfig.TargetMode.ALL_IN_REACH);
@@ -227,7 +227,7 @@ public class ShhhPrinterCommand {
 
 		String desc = switch (lower) {
 			case "creative", "fast" -> "Creative (Instant, Air-Place Allowed)";
-			case "public", "safe" -> "Public Server (Anti-Cheat Safe, 5 blk/s)";
+			case "public", "safe" -> "Public Server (four-tick delay)";
 			default -> "Survival (Point & Place, 10 blk/s, Strict Support)";
 		};
 

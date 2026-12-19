@@ -13,7 +13,7 @@ public class PrinterConfigTest {
 		config.applyPreset("survival");
 		config.setEnabled(false);
 
-		// Safe Fair-Play Default values
+		// Default values
 		assertFalse(config.isEnabled());
 		assertEquals(ShhhPrinterConfig.TargetMode.CROSSHAIR, config.getTargetMode());
 		assertEquals(1, config.getBlocksPerTick());
@@ -77,7 +77,7 @@ public class PrinterConfigTest {
 		assertTrue(config.isInventorySwap());
 		assertEquals(ShhhPrinterConfig.HudPosition.TOP_RIGHT, config.getHudPosition());
 
-		// Public Server Preset (Safe)
+		// Public Server preset
 		config.applyPreset("public");
 		assertEquals(ShhhPrinterConfig.TargetMode.CROSSHAIR, config.getTargetMode());
 		assertEquals(1, config.getBlocksPerTick());
