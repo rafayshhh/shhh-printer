@@ -1,10 +1,22 @@
+import java.security.MessageDigest
+
 plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 	id 'maven-publish'
 }
 
 repositories {
-	mavenLocal()
+	exclusiveContent {
+		forRepository {
+			ivy {
+				name = "ShhhBuilderReleases"
+				url = uri("https://github.com/rafayshhh/shhh-builder/releases/download")
+				patternLayout { artifact "v[revision]/[artifact]-[revision].[ext]" }
+				metadataSources { artifact() }
+			}
+		}
+		filter { includeModule("io.github.rafayshhh", "shhh-builder") }
+	}
 	maven {
 		name = "TerraformersMC"
 		url = "https://maven.terraformersmc.com/releases/"
@@ -22,23 +34,32 @@ loom {
 	}
 }
 
+// Compile against the published Fabric 26.3 artifact. Builder stays a separate mod.
+def builderOverride = providers.gradleProperty("builderJar").orNull
+def builderJar
+if (builderOverride != null) {
+	builderJar = file(builderOverride)
+	if (!builderJar.isFile()) {
+		throw new GradleException("Missing Builder JAR. Set -PbuilderJar to a Shhh Builder 1.0.0 file.")
+	}
+} else {
+	def release = dependencies.create("io.github.rafayshhh:shhh-builder:1.0.0@jar")
+	builderJar = configurations.detachedConfiguration(release).singleFile
+}
+
+def digest = MessageDigest.getInstance("SHA-256").digest(builderJar.bytes).encodeHex().toString()
+def publishedHash = "6ccc223528df5cc025a22dbee9bda2ccfb6a7e64353cb6f63ece0cb8160d5dcd"
+def fallbackHash = "f04ddf0a2e886b00c9b9747ecb6332fc69c105fe8244f66f9803aa21596a780c"
+if (digest != publishedHash && !(builderOverride != null && digest == fallbackHash)) {
+	throw new GradleException("Incompatible Builder JAR. Use the verified 1.0.0 release for Fabric 26.3.")
+}
+
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-	// Shhh Builder companion mod dependency (portable resolution)
-	def localLibs = fileTree(dir: 'libs', include: ['*.jar'])
-	def siblingJar = file("../Shhh Builder/26.3/build/libs/shhh-builder-1.0.0.jar")
-	def localJar = file("C:/Users/Muhammad Abdul Rafay/Desktop/Minecraft/Mods/Shhh Builder/26.3/build/libs/shhh-builder-1.0.0.jar")
-
-	if (!localLibs.isEmpty()) {
-		implementation localLibs
-	} else if (siblingJar.exists()) {
-		implementation files(siblingJar)
-	} else if (localJar.exists()) {
-		implementation files(localJar)
-	}
+	implementation files(builderJar)
 
 	// Mod Menu (optional dependency, included at dev runtime for testing)
 	clientCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"

@@ -5,9 +5,9 @@ bin/
 out/
 .idea/
 .run/
-run/
-logs/
-config/
+/run/
+/logs/
+/config/
 .DS_Store
 *.iml
 *.class
