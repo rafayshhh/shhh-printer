@@ -49,8 +49,7 @@ if (builderOverride != null) {
 
 def digest = MessageDigest.getInstance("SHA-256").digest(builderJar.bytes).encodeHex().toString()
 def publishedHash = "6ccc223528df5cc025a22dbee9bda2ccfb6a7e64353cb6f63ece0cb8160d5dcd"
-def fallbackHash = "f04ddf0a2e886b00c9b9747ecb6332fc69c105fe8244f66f9803aa21596a780c"
-if (digest != publishedHash && !(builderOverride != null && digest == fallbackHash)) {
+if (digest != publishedHash) {
 	throw new GradleException("Incompatible Builder JAR. Use the verified 1.0.0 release for Fabric 26.3.")
 }
 
