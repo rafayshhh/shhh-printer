@@ -8,6 +8,8 @@ Aim at a ghost block in Shhh Builder to select and place the matching block from
 
 ## Installation
 
+For **Fabric 26.3**, open [GitHub release v1.0.0](https://github.com/rafayshhh/shhh-printer/releases/tag/v1.0.0) and select `shhh-printer-1.0.0.jar` under **Assets**.
+
 | Minecraft Java | Loader | Required mods | Optional |
 | --- | --- | --- | --- |
 | 26.3 · Java 25 | Fabric 0.20.1+ | [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) for 26.3 and [Shhh Builder 1.0.0+](https://www.curseforge.com/minecraft/mc-mods/shhh-builder) | Mod Menu |
